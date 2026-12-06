@@ -1,0 +1,36 @@
+{"id":"G01","query":"UPS 바이패스 전환","relevant":["PWR-01"]}
+{"id":"G02","query":"battery runtime 산정","relevant":["PWR-02"]}
+{"id":"G03","query":"PDU 부하분산","relevant":["PWR-03"]}
+{"id":"G04","query":"복전 장비 재기동","relevant":["PWR-04"]}
+{"id":"G05","query":"DHCP 예약 lease","relevant":["NET-01"]}
+{"id":"G06","query":"DNS 캐시 갱신","relevant":["NET-02"]}
+{"id":"G07","query":"스위치 패킷손실 지연","relevant":["NET-03"]}
+{"id":"G08","query":"무선 불통 접수","relevant":["NET-04"]}
+{"id":"G09","query":"출입카드 분실 사용정지","relevant":["ACC-01"]}
+{"id":"G10","query":"방문자 초대 반납","relevant":["ACC-02"]}
+{"id":"G11","query":"비상구 개방 경보","relevant":["ACC-03"]}
+{"id":"G12","query":"야간 출입 거절","relevant":["ACC-04"]}
+{"id":"G13","query":"결로 배수 누수감지","relevant":["ENV-01"]}
+{"id":"G14","query":"차압 프리필터","relevant":["ENV-02"]}
+{"id":"G15","query":"온습도 logger 이력","relevant":["ENV-03"]}
+{"id":"G16","query":"백업 보존주기","relevant":["DAT-01"]}
+{"id":"G17","query":"snapshot 복원 검증","relevant":["DAT-02"]}
+{"id":"G18","query":"archive 체크섬 무결성","relevant":["DAT-03"]}
+{"id":"G19","query":"내보내기 대기열 재처리","relevant":["DAT-04"]}
+{"id":"G20","query":"컨베이어 정체 재가동","relevant":["LOG-01"]}
+{"id":"G21","query":"피킹 바코드 훼손","relevant":["LOG-02"]}
+{"id":"G22","query":"입고 파손 격리","relevant":["LOG-03","LOG-04"]}
+{"id":"G23","query":"워터미터 검침","relevant":["UTIL-01"]}
+{"id":"G24","query":"leak sensor 누수감지","relevant":["UTIL-02"]}
+{"id":"G25","query":"공기압 레귤레이터","relevant":["UTIL-03"]}
+{"id":"G26","query":"OCR 스캔 페이지 누락","relevant":["DOC-01"]}
+{"id":"G27","query":"PDF 병합 상호참조","relevant":["DOC-02"]}
+{"id":"G28","query":"문서 파기 보류","relevant":["DOC-03"]}
+{"id":"G29","query":"webhook 재시도 deadletter","relevant":["OBS-01"]}
+{"id":"G30","query":"로그 보존 마스킹","relevant":["OBS-02"]}
+{"id":"G31","query":"중복집계 윈도우 결측","relevant":["OBS-03"]}
+{"id":"G32","query":"교대 비상연락 호출","relevant":["SVC-03"]}
+{"id":"G33","query":"복원 서비스 재개","relevant":["DAT-02","SVC-02","SVC-04"]}
+{"id":"G34","query":"연기 작업 임시승인","relevant":["SVC-02","SVC-04"]}
+{"id":"G35","query":"동일 구역 오경보 분류","relevant":["NET-04","ENV-04"]}
+{"id":"G36","query":"장비 교체 이력","relevant":["UTIL-04","DOC-04"]}
