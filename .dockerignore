@@ -1,0 +1,4 @@
+*
+!pyproject.toml
+!indexgate/
+!indexgate/*.py
