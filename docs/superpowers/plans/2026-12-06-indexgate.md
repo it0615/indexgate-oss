@@ -2,7 +2,7 @@
 
 **목표**　CPU 단일 호스트에서 검색 인덱스의 오프라인 품질 평가, 조건부 승격, 원자적 복귀를 재현한다.
 
-**설계 근거**　[SDD.md](SDD.md), [BENCHMARK_PROTOCOL.md](BENCHMARK_PROTOCOL.md), [ADR.md](ADR.md). 이 문서는 제품 코드 작성 전에 정한 작업 순서다. 제품의 실제 구현·측정 결과는 해당 버전 검증 기록을 참조한다.
+**설계 근거**　[SDD.md](../specs/2026-12-06-indexgate-design.md), [BENCHMARK_PROTOCOL.md](../../benchmark-protocol.md), [ADR.md](../../architecture-decisions.md). 이 문서는 제품 코드 작성 전에 정한 작업 순서다. 제품의 실제 구현·측정 결과는 해당 버전 검증 기록을 참조한다.
 
 **구성**　하나의 Python 패키지에 검색기·평가기·registry·CLI·읽기 전용 WSGI 앱을 둔다. 표준 라이브러리와 SQLite FTS5를 사용한다. 각 인터페이스의 정확한 인자·반환 키·오류 코드는 SDD 02·03과 반환 키 표에 고정했다.
 
