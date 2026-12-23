@@ -182,8 +182,12 @@ def rank(db: _Artifact, query: str, k: int) -> list[dict]:
     analyzer = db.analyzer
     db.execute("DELETE FROM temp.query_text")
     db.execute("INSERT INTO temp.query_text (input) VALUES (?)", (_analyze(query, analyzer),))
-    tokens = db.execute("SELECT term FROM temp.query_tokens ORDER BY term")
-    match = " OR ".join(_match(term, analyzer) for (term,) in tokens)
+    # SQLite cuts a very long token at a byte limit, possibly inside a character.
+    tokens = db.execute("SELECT CAST(term AS BLOB) FROM temp.query_tokens ORDER BY term")
+    try:
+        match = " OR ".join(_match(term.decode("utf-8"), analyzer) for (term,) in tokens)
+    except UnicodeDecodeError as error:
+        raise IndexGateError("invalid_input", "query contains a word that is too long") from error
     if not match:
         return []
     table = _TABLES[analyzer]

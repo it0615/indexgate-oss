@@ -98,6 +98,22 @@ class AnalyzerTests(unittest.TestCase):
                                  ["cafe", "dns", "leak"] if analyzer == BIGRAM else ["cafe"])
                 self.assertEqual(self.search("'; DROP TABLE documents; --", analyzer), [])
 
+    def test_query_word_beyond_the_token_limit_is_invalid_input(self):
+        # SQLite cuts a token at 32,768 bytes, here in the middle of a 3-byte character.
+        for analyzer, word in (("unicode61", "가" * 10_923), ("unicode61", "漢" * 10_923), (BIGRAM, "漢" * 10_923)):
+            with self.subTest(analyzer=analyzer, word=word[0]), self.assertRaises(IndexGateError) as context:
+                self.search(word, analyzer)
+            self.assertEqual(context.exception.code, "invalid_input")
+
+    def test_long_queries_within_the_token_limit_still_work(self):
+        rows = [{"id": "long", "title": "가" * 10_922, "text": "漢" * 10_922}]
+        self.assertEqual(self.search("가" * 10_922, "unicode61", rows), ["long"])
+        self.assertEqual(self.search("漢" * 10_922, "unicode61", rows), ["long"])
+        self.assertEqual(self.search("가" * 20_000, BIGRAM, rows), ["long"])
+        self.assertEqual(self.search("없음 " * 20_000 + "menu", "unicode61"), ["cafe"])
+        ascii_rows = [{"id": "ascii", "title": "a" * 40_000, "text": "b"}]
+        self.assertEqual(self.search("a" * 40_000, "unicode61", ascii_rows), ["ascii"])
+
     def test_results_show_the_original_title(self):
         path = self.directory / "artifact.sqlite"
         retrieval.write_artifact(path, DOCS, BIGRAM)
