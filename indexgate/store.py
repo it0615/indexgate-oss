@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sqlite3
 
-from . import quality, retrieval
+from . import quality, regression, retrieval
 from ._data import IndexGateError, canonical_json, text_digest, validate_text
 
 __all__ = ["IndexGateError", "Store"]
@@ -245,6 +245,38 @@ class Store:
         return {"report_id": report_id, **report}
 
     @staticmethod
+    def _report(db: sqlite3.Connection, report: str) -> dict:
+        stored = db.execute(
+            "SELECT payload FROM reports WHERE report_id = ?", (report,)
+        ).fetchone()
+        if stored is None:
+            raise IndexGateError("not_found", "Evaluation report was not found")
+        return _payload(stored["payload"], report, "report")
+
+    def compare(self, report: str, seed: int = 0, resamples: int = 10_000) -> dict:
+        """Explain a stored report query by query. This does not affect the gate."""
+        validate_text(report, "report ID")
+        with self._transaction() as db:
+            payload = self._report(db, report)
+            if payload["baseline_id"] is None:
+                raise IndexGateError(
+                    "conflict", "The report has no baseline; evaluate against an active index"
+                )
+            artifacts = {
+                side: self._artifact(db, payload[f"{side}_id"], required=True)
+                for side in ("baseline", "candidate")
+            }
+        versions = {}
+        for side, artifact in artifacts.items():
+            with retrieval.open_artifact(self._artifact_path(artifact), artifact["sha256"]) as db:
+                versions[side] = {"content_id": artifact["content_id"], "analyzer": db.analyzer}
+        return {
+            "report_id": report,
+            **versions,
+            **regression.compare(payload["queries"], seed=seed, resamples=resamples),
+        }
+
+    @staticmethod
     def _check_generation(channel: sqlite3.Row, expected: int) -> None:
         if type(expected) is not int or expected < 0:
             raise IndexGateError(
@@ -287,12 +319,7 @@ class Store:
         with self._transaction(write=True) as db:
             channel = self._channel(db)
             self._check_generation(channel, expect_generation)
-            stored = db.execute(
-                "SELECT payload FROM reports WHERE report_id = ?", (report,)
-            ).fetchone()
-            if stored is None:
-                raise IndexGateError("not_found", "Evaluation report was not found")
-            payload = _payload(stored["payload"], report, "report")
+            payload = self._report(db, report)
             self._check_report(payload, channel)
             candidate = payload["candidate_id"]
             if candidate == channel["active_id"]:

@@ -35,6 +35,10 @@ def _parser():
     commands.add_parser("evaluate", help="score a candidate against the active index").add_argument(
         "--candidate", required=True
     )
+    compare = commands.add_parser("compare", help="show per-query wins and losses of a report")
+    compare.add_argument("--report", required=True)
+    compare.add_argument("--seed", type=int, default=0)
+    compare.add_argument("--resamples", type=int, default=10_000)
     promote = commands.add_parser("promote", help="activate a passing candidate")
     promote.add_argument("--report", required=True)
     promote.add_argument("--expect-generation", type=int, required=True)
