@@ -3,6 +3,7 @@
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -72,6 +73,21 @@ class KoreanScriptTests(unittest.TestCase):
         self.assertEqual(result["groups"]["B"]["hangul-bigram"]["recall_at_5"], 0.5)
         self.assertEqual(nothing["unicode61"]["queries_with_any_result"], 0)
         self.assertEqual(nothing["hangul-bigram"]["queries_with_any_result"], 1)
+
+    def test_recorded_measurement_replays_and_a_changed_record_is_reported(self):
+        recorded = ROOT / "benchmarks" / "korean.json"
+        report = json.loads(recorded.read_text(encoding="utf-8"))
+        report["results"]["sets"]["heldout_korean"]["queries"][0]["candidate"]["ranked_ids"].reverse()
+        with tempfile.TemporaryDirectory() as directory:
+            changed = Path(directory) / "changed.json"
+            changed.write_text(json.dumps(report), encoding="utf-8")
+            runs = [
+                subprocess.run([sys.executable, str(ROOT / "scripts/evaluate_korean.py"), "--check", str(path)],
+                               cwd=directory, capture_output=True, text=True, timeout=60, check=False)
+                for path in (recorded, changed)
+            ]
+        self.assertEqual(runs[0].returncode, 0, runs[0].stderr)
+        self.assertEqual(runs[1].returncode, 1, runs[1].stdout)
 
 
 if __name__ == "__main__":

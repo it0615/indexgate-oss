@@ -29,3 +29,14 @@ status = json.loads(sys.argv[1])
 assert status["active_id"] == sys.argv[2] and status["generation"] == 1, status
 print("Fresh wheel installation and CLI activation passed with --no-index.")
 PY
+
+built="$(.venv/bin/indexgate --state state build --corpus "$repo/fixtures/candidate.jsonl" --analyzer hangul-bigram)"
+candidate="$(printf '%s' "$built" | .venv/bin/python -c 'import json, sys; print(json.load(sys.stdin)["content_id"])')"
+evaluated="$(.venv/bin/indexgate --state state evaluate --candidate "$candidate")"
+report="$(printf '%s' "$evaluated" | .venv/bin/python -c 'import json, sys; r=json.load(sys.stdin); assert r["passed"]; print(r["report_id"])')"
+.venv/bin/indexgate --state state compare --report "$report" | .venv/bin/python -c '
+import json, sys
+r = json.load(sys.stdin)
+assert (r["baseline"]["analyzer"], r["candidate"]["analyzer"]) == ("unicode61", "hangul-bigram"), r
+print("Analyzer comparison passed from the installed wheel.")'
+.venv/bin/indexgate --state state promote --report "$report" --expect-generation 1

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-image="${1:-indexgate:0.1.0}"
+image="${1:-indexgate:0.2.0.dev0}"
 fixtures="$(cd "$(dirname "$0")/../fixtures" && pwd)"
 volume="$(docker volume create)"
 server=""

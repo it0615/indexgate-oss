@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 import json
+import math
 from pathlib import Path
 import random
 import sys
@@ -51,7 +52,7 @@ def measure_set(paths, suite):
             name: {
                 "queries": len(members),
                 **{
-                    analyzer: {m: sum(row[side][m] for row in members) / len(members) for m in METRICS}
+                    analyzer: {m: math.fsum(row[side][m] for row in members) / len(members) for m in METRICS}
                     for analyzer, side in ((BASELINE, "baseline"), (CANDIDATE, "candidate"))
                 },
             }
