@@ -170,9 +170,9 @@ class Store:
                 raise IndexGateError("conflict", "The release channel already has a fixed suite")
             return _status(channel)
 
-    def build(self, corpus: Path) -> dict:
+    def build(self, corpus: Path, analyzer: str = retrieval.DEFAULT_ANALYZER) -> dict:
         documents = retrieval.read_corpus(corpus)
-        content_id = retrieval.content_id(documents)
+        content_id = retrieval.content_id(documents, analyzer)
         with self._transaction(write=True) as db:
             self._channel(db)
             existing = db.execute(
@@ -183,12 +183,12 @@ class Store:
             else:
                 self.artifacts.mkdir(exist_ok=True)
                 path = self.artifacts / f"{content_id}.sqlite"
-                digest = retrieval.publish_artifact(path, documents)
+                digest = retrieval.publish_artifact(path, documents, analyzer)
                 db.execute(
                     "INSERT INTO artifacts VALUES (?, ?, ?)",
                     (content_id, digest, len(documents)),
                 )
-        return {"content_id": content_id, "document_count": len(documents)}
+        return {"content_id": content_id, "document_count": len(documents), "analyzer": analyzer}
 
     def evaluate(self, candidate: str) -> dict:
         validate_text(candidate, "candidate ID")
