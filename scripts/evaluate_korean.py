@@ -22,6 +22,12 @@ HELDOUT = FIXTURES / "heldout_ko"
 METRICS = ("ndcg_at_5", "recall_at_5")
 
 
+# Added after the measurement: which query types a bigram analyzer is meant to fix,
+# and secondary labels an independent reviewer found doubtful.
+POST_HOC_GROUPS = {"표기 차이 `COL`·`KEY`·`MIX`": ("COL", "KEY", "MIX"), "다른 낱말·복수 정답 `SYN`·`MUL`": ("SYN", "MUL")}
+DOUBTFUL_LABELS = {("MUL-05", "HR-02"), ("MUL-09", "LOG-03"), ("MUL-10", "UTIL-01")}
+
+
 def rank_ids(db, query):
     return [hit["doc_id"] for hit in retrieval.rank(db, query, quality.K)]
 
@@ -60,6 +66,35 @@ def measure_set(paths, suite):
         } if len(groups) < len(rows) else {},
         "queries": rows,
     }
+
+
+def average(rows, dropped=frozenset()):
+    """Recompute mean metrics from recorded rankings, optionally without some labels."""
+    result = {}
+    for side in ("baseline", "candidate"):
+        scores = [
+            quality.ranked_metrics(
+                row[side]["ranked_ids"], [label for label in row["relevant"] if (row["id"], label) not in dropped]
+            )
+            for row in rows
+        ]
+        result[side] = {m: math.fsum(score[m] for score in scores) / len(scores) for m in METRICS}
+    return result
+
+
+def breakdown(report):
+    """Format the post-hoc split as a Markdown table without measuring again."""
+    rows = report["results"]["sets"]["heldout_korean"]["queries"]
+    lines = [("전체", rows, frozenset())]
+    for name, prefixes in POST_HOC_GROUPS.items():
+        lines.append((name, [row for row in rows if row["id"].partition("-")[0] in prefixes], frozenset()))
+    lines.append(("전체, 의심 라벨 3개 제외", rows, DOUBTFUL_LABELS))
+    table = ["| 새 평가셋 사후 분해 | 질의 | nDCG@5 기본 → 2글자 | Recall@5 기본 → 2글자 |", "| --- | ---: | ---: | ---: |"]
+    for name, members, dropped in lines:
+        scores = average(members, dropped)
+        cells = (f"{scores['baseline'][m]:.3f} → {scores['candidate'][m]:.3f}".replace("0.", ".") for m in METRICS)
+        table.append(f"| {name} | {len(members)} | {' | '.join(cells)} |")
+    return "\n".join(table)
 
 
 def measure_no_answer(paths, rows):
@@ -155,10 +190,14 @@ def main():
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument("--output", type=Path, help="measure everything and write JSON here")
     action.add_argument("--check", type=Path, help="recompute rankings and compare with this JSON")
+    action.add_argument("--breakdown", type=Path, help="print the post-hoc split of this recorded JSON")
     parser.add_argument("--repeats", type=int, default=5, help="timed query passes (default: 5)")
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats must be positive")
+    if args.breakdown:
+        print(breakdown(json.loads(args.breakdown.read_text(encoding="utf-8"))))
+        return 0
     documents, result = evaluate()
     if args.check:
         recorded = json.loads(args.check.read_text(encoding="utf-8"))["results"]

@@ -89,6 +89,20 @@ class KoreanScriptTests(unittest.TestCase):
         self.assertEqual(runs[0].returncode, 0, runs[0].stderr)
         self.assertEqual(runs[1].returncode, 1, runs[1].stdout)
 
+    def test_breakdown_uses_recorded_rankings_and_matches_the_documents(self):
+        script = load_script()
+        row = {"relevant": ["a", "b"], "baseline": {"ranked_ids": []}, "candidate": {"ranked_ids": ["a"]}}
+        toy = [{**row, "id": "MUL-05"}, {**row, "id": "COL-01", "relevant": ["a"]}]
+        # Dropping the doubtful label "b" lifts MUL-05 recall from 1/2 to 1.
+        self.assertEqual(script.average(toy)["candidate"]["recall_at_5"], 0.75)
+        self.assertEqual(script.average(toy, {("MUL-05", "b")})["candidate"]["recall_at_5"], 1.0)
+
+        recorded = json.loads((ROOT / "benchmarks/korean.json").read_text(encoding="utf-8"))
+        table = script.breakdown(recorded)
+        self.assertEqual(len(table.splitlines()), 6)
+        self.assertIn(table, (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn(table, (ROOT / "benchmarks/README.md").read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,6 +6,7 @@
 - `build` 출력에 `analyzer` 항목이 생겼다.
 - `compare --report`로 질의별 승·패·무와 부트스트랩 구간을 볼 수 있다.
 - v0.1.0 프로그램은 2글자 색인을 열지 않고 `integrity_error`로 거절한다.
+- 한 낱말이 너무 길어 SQLite가 글자 중간에서 자르는 검색어는 `integrity_error` 대신 `invalid_input`으로 거절한다. v0.1.0부터 있던 문제다.
 - AI가 쓴 합성 한국어 평가셋과 [측정 결과](benchmarks/README.md#한국어-분석기-비교)를 추가했다.
 
 ## 0.1.0 · 2026년 12월 6일
