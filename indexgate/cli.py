@@ -7,6 +7,7 @@ from pathlib import Path
 from wsgiref.simple_server import WSGIRequestHandler, make_server
 
 from .http import create_app
+from .retrieval import ANALYZERS, DEFAULT_ANALYZER
 from .store import IndexGateError, Store
 
 
@@ -28,12 +29,16 @@ def _parser():
     commands.add_parser("init", help="fix the evaluation suite").add_argument(
         "--suite", type=Path, required=True
     )
-    commands.add_parser("build", help="build an immutable index").add_argument(
-        "--corpus", type=Path, required=True
-    )
+    build = commands.add_parser("build", help="build an immutable index")
+    build.add_argument("--corpus", type=Path, required=True)
+    build.add_argument("--analyzer", choices=ANALYZERS, default=DEFAULT_ANALYZER)
     commands.add_parser("evaluate", help="score a candidate against the active index").add_argument(
         "--candidate", required=True
     )
+    compare = commands.add_parser("compare", help="show per-query wins and losses of a report")
+    compare.add_argument("--report", required=True)
+    compare.add_argument("--seed", type=int, default=0)
+    compare.add_argument("--resamples", type=int, default=10_000)
     promote = commands.add_parser("promote", help="activate a passing candidate")
     promote.add_argument("--report", required=True)
     promote.add_argument("--expect-generation", type=int, required=True)

@@ -18,6 +18,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Test search and release lifecycle
         run: python -m unittest discover -s tests -v
+      - name: Replay the recorded Korean analyzer comparison
+        run: python scripts/evaluate_korean.py --check benchmarks/korean.json
       - name: Build and install the wheel in a clean environment
         run: |
           python -m pip wheel --no-deps --wheel-dir "$RUNNER_TEMP/wheelhouse" .
@@ -30,6 +32,6 @@ jobs:
       - name: Validate Compose configuration
         run: docker compose config --quiet
       - name: Build the runtime image
-        run: docker build -t indexgate:0.1.0 .
+        run: docker build -t indexgate:0.2.0.dev0 .
       - name: Exercise the CLI and TCP listener without a network
-        run: scripts/smoke_container.sh indexgate:0.1.0
+        run: scripts/smoke_container.sh indexgate:0.2.0.dev0

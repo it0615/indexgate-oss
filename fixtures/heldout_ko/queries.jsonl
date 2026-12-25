@@ -1,0 +1,68 @@
+{"id":"COL-01","query":"연차는 며칠 전까지 올려야 하나요?","relevant":["HR-01"]}
+{"id":"COL-02","query":"비밀번호를 계속 틀려서 계정이 잠겼어요","relevant":["SEC-01"]}
+{"id":"COL-03","query":"회의실을 예약했는데 왜 저절로 취소됐죠?","relevant":["ROOM-01"]}
+{"id":"COL-04","query":"법인카드로 산 영수증을 잃어버렸는데 어떡하죠?","relevant":["EXP-01"]}
+{"id":"COL-05","query":"출장 가서 숙박은 얼마까지 나와요?","relevant":["EXP-02"]}
+{"id":"COL-06","query":"프린터에 용지가 자꾸 걸려요","relevant":["SW-02"]}
+{"id":"COL-07","query":"노트북이 안 켜지는데 빌려 쓸 수 있나요?","relevant":["SW-03"]}
+{"id":"COL-08","query":"집에서 일하는 날은 몇 시부터 접속해야 돼요?","relevant":["HR-04"]}
+{"id":"COL-09","query":"방문자 차량은 주차가 몇 시간까지 무료인가요?","relevant":["CAR-02"]}
+{"id":"COL-10","query":"점심은 몇 시부터 먹을 수 있어요?","relevant":["MEAL-01"]}
+{"id":"COL-11","query":"무정전전원장치를 바이패스로 넘기기 전에 뭘 봐야 하나요?","relevant":["PWR-01"]}
+{"id":"COL-12","query":"출입카드를 잃어버렸어요. 어디에 신고하나요?","relevant":["ACC-01"]}
+{"id":"COL-13","query":"컨베이어가 멈췄는데 다시 돌려도 되나요?","relevant":["LOG-01"]}
+{"id":"COL-14","query":"필터를 언제 교체해야 하는지 알려 주세요","relevant":["ENV-02"]}
+{"id":"COL-15","query":"바코드가 찢어져서 안 읽혀요","relevant":["LOG-02"]}
+{"id":"COL-16","query":"스캔한 문서에서 페이지가 빠졌어요","relevant":["DOC-01"]}
+{"id":"COL-17","query":"백업은 얼마나 오래 보관해요?","relevant":["DAT-01"]}
+{"id":"COL-18","query":"비상구 문이 열렸다고 경보가 떠요","relevant":["ACC-03"]}
+{"id":"COL-19","query":"교대할 때 다음 사람한테 뭘 적어 줘야 하나요?","relevant":["SVC-01"]}
+{"id":"COL-20","query":"공기압을 바꾸고 싶은데 제가 직접 돌려도 되나요?","relevant":["UTIL-03"]}
+{"id":"KEY-01","query":"재직증명서발급","relevant":["HR-03"]}
+{"id":"KEY-02","query":"세금 계산서 수정 요청","relevant":["EXP-04"]}
+{"id":"KEY-03","query":"소모품 주문요일","relevant":["EXP-03"]}
+{"id":"KEY-04","query":"외장하드 반출승인","relevant":["SEC-03"]}
+{"id":"KEY-05","query":"업무차량 반납","relevant":["CAR-01"]}
+{"id":"KEY-06","query":"사물함열쇠 분실","relevant":["ROOM-03"]}
+{"id":"KEY-07","query":"소화기사용법","relevant":["SAF-01"]}
+{"id":"KEY-08","query":"부하 분산 점검","relevant":["PWR-03"]}
+{"id":"KEY-09","query":"패킷 손실 원인","relevant":["NET-03"]}
+{"id":"KEY-10","query":"방문증 반납","relevant":["ACC-02"]}
+{"id":"KEY-11","query":"개인식별값 마스킹","relevant":["OBS-02"]}
+{"id":"KEY-12","query":"문서파기 보류해제","relevant":["DOC-03"]}
+{"id":"SYN-01","query":"휴가 며칠 남았는지 보는 곳","relevant":["HR-01"]}
+{"id":"SYN-02","query":"수상한 이메일을 클릭해 버렸어요","relevant":["SEC-02"]}
+{"id":"SYN-03","query":"암호를 까먹었어요","relevant":["SEC-01"]}
+{"id":"SYN-04","query":"새로 온 직원이 처음 출근하면 어디로 가요?","relevant":["HR-02"]}
+{"id":"SYN-05","query":"심장이 멎은 사람을 살리는 기계는 어디 있나요?","relevant":["SAF-02"]}
+{"id":"SYN-06","query":"자동차를 들이받았을 때 해야 할 일","relevant":["CAR-03"]}
+{"id":"SYN-07","query":"화상 통화할 때 목소리가 메아리처럼 들려요","relevant":["ROOM-02"]}
+{"id":"SYN-08","query":"협력 업체에 돈은 언제 입금되나요?","relevant":["EXP-04"]}
+{"id":"SYN-09","query":"와이파이가 안 돼요","relevant":["NET-04"]}
+{"id":"SYN-10","query":"에어컨에서 물이 뚝뚝 떨어져요","relevant":["ENV-01"]}
+{"id":"SYN-11","query":"밤에 카드를 찍었는데 문이 안 열려요","relevant":["ACC-04"]}
+{"id":"SYN-12","query":"배송받은 물건이 부서져 있어요","relevant":["LOG-03"]}
+{"id":"SYN-13","query":"시스템 점검 때문에 잠깐 멈춘다고 미리 알려야 해요","relevant":["SVC-02"]}
+{"id":"SYN-14","query":"수도 계량기 숫자가 안 보이면 대충 적어도 되나요?","relevant":["UTIL-01"]}
+{"id":"MIX-01","query":"VPN이 안 붙어요","relevant":["SEC-04"]}
+{"id":"MIX-02","query":"OTP시간이 안 맞을 때","relevant":["SEC-04"]}
+{"id":"MIX-03","query":"HDMI를 꽂았는데 카메라가 안 잡혀요","relevant":["ROOM-02"]}
+{"id":"MIX-04","query":"KTX요금도 정산되나요?","relevant":["EXP-02"]}
+{"id":"MIX-05","query":"USB에 파일을 복사할 수 없어요","relevant":["SEC-03"]}
+{"id":"MIX-06","query":"10만원 넘는 물건은 견적서가 몇 개 필요해요?","relevant":["EXP-03"]}
+{"id":"MIX-07","query":"DNS를 바꿨는데 옛날 주소가 나와요","relevant":["NET-02"]}
+{"id":"MIX-08","query":"DHCP로 고정된 주소를 받고 싶어요","relevant":["NET-01"]}
+{"id":"MIX-09","query":"snapshot으로 복원한 다음에 테스트는 어떻게 하죠?","relevant":["DAT-02"]}
+{"id":"MIX-10","query":"PDF를 합쳤더니 링크가 깨졌어요","relevant":["DOC-02"]}
+{"id":"MIX-11","query":"webhook이 실패하면 몇 번 다시 보내요?","relevant":["OBS-01"]}
+{"id":"MIX-12","query":"logger에서 온습도기록 내려받기","relevant":["ENV-03"]}
+{"id":"MUL-01","query":"119에 전화해야 하는 상황","relevant":["CAR-03","SAF-01","SAF-02"]}
+{"id":"MUL-02","query":"토너가 떨어졌어요","relevant":["EXP-03","SW-02"]}
+{"id":"MUL-03","query":"외부 손님이 오면 준비할 것","relevant":["ACC-02","CAR-02","ROOM-01"]}
+{"id":"MUL-04","query":"열쇠를 어디에 돌려놓거나 잃어버리면 어떻게 하나요?","relevant":["CAR-01","ROOM-03"]}
+{"id":"MUL-05","query":"사원증으로 할 수 있는 일","relevant":["HR-02","MEAL-01"]}
+{"id":"MUL-06","query":"정산은 언제까지 해야 하나요?","relevant":["EXP-01","EXP-02"]}
+{"id":"MUL-07","query":"누수를 감지하는 센서와 배수를 점검하고 싶어요","relevant":["ENV-01","UTIL-02"]}
+{"id":"MUL-08","query":"정전이 끝난 다음에 확인할 것","relevant":["PWR-02","PWR-04"]}
+{"id":"MUL-09","query":"보류된 물건을 풀어 주려면 누가 승인하나요?","relevant":["LOG-03","LOG-04"]}
+{"id":"MUL-10","query":"계기를 교체한 날의 검침값은 어떻게 적나요?","relevant":["UTIL-01","UTIL-04"]}
