@@ -1,6 +1,6 @@
 # IndexGate
 
-[![IndexGate CI](https://github.com/it0615/indexgate/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/it0615/indexgate/actions/workflows/ci.yml)
+[![IndexGate CI](https://github.com/it0615/indexgate-oss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/it0615/indexgate-oss/actions/workflows/ci.yml)
 
 사내 문서 검색 인덱스를 바꿀 때, 같은 질문으로 현재 버전과 후보의 검색 결과를 비교하는 운영 도구다. 품질이 떨어진 후보는 현행 버전에 영향을 주지 않는다. 두 사람이 동시에 교체를 시도하거나, 승인 직후 다른 배포가 일어나도 한 번에 한 세대만 변경한다.
 
@@ -35,8 +35,8 @@ Python 3.11 이상과 SQLite FTS5가 있는 단일 호스트에서 실행한다.
 ## 3분 데모
 
 ```sh
-git clone https://github.com/it0615/indexgate.git
-cd indexgate
+git clone https://github.com/it0615/indexgate-oss.git
+cd indexgate-oss
 ```
 
 저장소 루트에서 실행한다. 새 임시 디렉터리를 사용하므로 기존 상태는 건드리지 않는다.
@@ -122,3 +122,7 @@ curl -sG http://127.0.0.1:8080/v1/search --data-urlencode 'q=UPS' --data 'k=5'
 `hangul-bigram`은 형태소 분석이나 의미 검색이 아니다. 한 글자 검색어는 그 글자로 시작하는 말만 찾는다. `unicode61`은 NFD로 분해된 한글을 정규화하지 않는다.
 
 실제 배포 전에는 조직의 문서와 독립 검수한 관련성 정답으로 다시 평가해야 한다. 예제 데이터는 작동 확인용으로 직접 만들었다. 로컬 파일시스템과 신뢰할 수 있는 관리자 계정을 전제로 한다. 다중 노드 장애조치, 테넌트 격리, 인증·TLS, 모델 추론, 의미 임베딩, 무제한 트래픽 처리는 이 버전의 범위에 포함되지 않는다.
+
+## 라이선스
+
+[MIT](LICENSE)
